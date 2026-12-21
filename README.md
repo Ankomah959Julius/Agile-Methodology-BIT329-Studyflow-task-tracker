@@ -5,7 +5,7 @@ A repository purpose-built for a group work assignment
 | Role | Name | Index Number | GitHub Username |
 | --- | --- | --- | --- |
 | Member 1 (Backlog Lead) | Simon Kweku Hagan| BC/ITS/24/270 | simonhagan20 |
-| Member 2 (Planning Lead) | David Mensah| BC/ITS/24/270 | davemen315@gmail.com |
+| Member 2 (Planning Lead) | David Mensah| BC/ITS/24/267 | davemen315@gmail.com |
 | Member 3 (Flow & Metrics Lead) | TBD | TBD | TBD |
 | Member 4 (Analysis & PDF Editor) | TBD | TBD | TBD |
 
