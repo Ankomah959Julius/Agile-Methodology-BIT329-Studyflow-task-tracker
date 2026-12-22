@@ -83,11 +83,14 @@ button{cursor:pointer}
 
 /* Main Content */
 main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:column;min-width:0}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.search-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 15px;width:min(300px,100%)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:nowrap}
+.search-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 16px;flex:1;max-width:340px;min-width:0;box-shadow:0 2px 8px rgba(31,41,55,.03)}
 .search-pill input{border:0;background:transparent;outline:none;font-size:12px;width:100%;color:var(--ink)}
-.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .topbar-left{display:none}
+.top-action-btn{background:#fff;border:1px solid var(--line);color:var(--slate);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(31,41,55,.03);transition:background .15s ease}
+.top-action-btn:hover{background:#f1f5f9}
+.top-action-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
 .hamburger-btn{display:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;color:var(--slate);flex-shrink:0}
 .drawer-close{display:none;border:0;background:var(--panel);width:32px;height:32px;border-radius:9px;color:var(--slate);font-size:16px;font-weight:700;align-items:center;justify-content:center}
 .drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:35}
@@ -229,7 +232,10 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
   .drawer-close{display:inline-flex}
   .hamburger-btn{display:inline-flex}
   .mobile-brand{display:inline-block}
-  .topbar-left{display:flex;align-items:center;gap:10px;width:100%}
+  .topbar{flex-wrap:wrap;gap:10px}
+  .topbar-left{display:flex;align-items:center;gap:10px;order:1}
+  .top-right{order:2;margin-left:auto}
+  .search-pill{order:3;flex-basis:100%;max-width:none;width:100%}
   main{padding:16px;min-width:0;max-width:100%}
   .bento-top,.dist-grid{grid-template-columns:minmax(0,1fr)}
   .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -242,10 +248,9 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
   .auth-content{margin-top:135px}
   .auth-title{font-size:26px}
   .auth-card{padding:18px}
-  .topbar{flex-direction:column;align-items:stretch;gap:10px}
-  .search-pill{width:100%}
-  .top-right{justify-content:flex-start;gap:6px}
-  .user-name{max-width:110px}
+  .top-action-btn .btn-lbl,.user-chip .user-name{display:none}
+  .top-action-btn{padding:8px 10px}
+  .user-chip{padding:3px}
   .overview-title-row h1{font-size:20px}
   .legend-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .legend-item{flex-direction:column;align-items:flex-start;gap:4px}
@@ -366,9 +371,13 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
           <input id="searchInput" type="search" placeholder="Search tasks by title or course..." oninput="render()">
         </div>
         <div class="top-right">
-          <button class="btn-outline" type="button" onclick="exportTasksJson()">Export JSON</button>
-          <label class="btn-outline" for="importInput">
-            Import JSON
+          <button class="top-action-btn" type="button" onclick="exportTasksJson()" title="Export JSON">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span class="btn-lbl">Export</span>
+          </button>
+          <label class="top-action-btn" for="importInput" title="Import JSON">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            <span class="btn-lbl">Import</span>
             <input id="importInput" type="file" accept=".json,application/json" hidden onchange="handleImportJson(event)">
           </label>
           <div class="user-chip">
