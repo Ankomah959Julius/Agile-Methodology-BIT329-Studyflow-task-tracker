@@ -274,7 +274,7 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
 <section class="auth-screen show" id="authScreen">
   <div class="auth-hero" aria-hidden="true"></div>
   <div class="auth-content">
-    <div class="auth-brand-pill">🎓 StudyFlow · Student Academic Task Tracker</div>
+    <div class="auth-brand-pill">StudyFlow · Student Academic Task Tracker</div>
     <h1 class="auth-title" id="authHeading">Welcome Back</h1>
     <p class="auth-subtitle" id="authSubheading">Sign in to access your academic dashboard and continue where you left off.</p>
     <div class="auth-card">
@@ -392,8 +392,8 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
         <div class="overview-head">
           <div>
             <div class="overview-title-row">
-              <h1 id="welcomeHeading">Welcome back 👋</h1>
-              <span class="date-badge" id="todayDate">📅 TUESDAY, 22 DECEMBER</span>
+              <h1 id="welcomeHeading">Welcome back</h1>
+              <span class="date-badge" id="todayDate">TUESDAY, 22 DECEMBER</span>
             </div>
             <p id="welcomeSub" style="margin:4px 0 0;font-size:13px;color:var(--muted)">Here is an overview of your academic tasks and deadlines.</p>
           </div>
@@ -439,7 +439,7 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
               <svg class="spark" viewBox="0 0 120 34" fill="none" stroke="#2c384e" stroke-width="2"><path d="M2 24 Q22 8 42 20 T78 16 T118 22"/></svg>
             </div>
             <button class="more-card" type="button" onclick="showPage('workload')">
-              <div class="more-ico">📊</div>
+              <div class="more-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
               <span>Workload Summary →</span>
             </button>
           </div>
@@ -633,7 +633,7 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
 <script src="scripts/supabase-config.js"></script>
 <script>
 const date=new Date();
-document.getElementById('todayDate').textContent='📅 '+date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+document.getElementById('todayDate').textContent=date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
 
 function openDrawer(){document.getElementById('sidebar').classList.add('open');document.getElementById('drawerBackdrop').classList.add('show')}
 function closeDrawer(){document.getElementById('sidebar').classList.remove('open');document.getElementById('drawerBackdrop').classList.remove('show')}
@@ -709,7 +709,7 @@ function applyUserToUI(user){
   const hr=new Date().getHours();
   const greet=hr<12?'Good morning':(hr<17?'Good afternoon':'Good evening');
   const initials=full.split(/\s+/).map(p=>p[0]).slice(0,2).join('').toUpperCase()||'ST';
-  document.getElementById('welcomeHeading').textContent=`${greet}, ${first} 👋`;
+  document.getElementById('welcomeHeading').textContent=`${greet}, ${first}`;
   document.getElementById('welcomeSub').textContent=`Welcome back to StudyFlow, ${full} — stay on top of your coursework and deadlines.`;
   document.getElementById('profileName').textContent=full;
   document.getElementById('schoolTag').textContent=user.level||'Level 300 · University';
