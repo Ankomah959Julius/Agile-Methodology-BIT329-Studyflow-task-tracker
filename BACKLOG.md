@@ -1,258 +1,139 @@
-# Product Backlog — Student Academic Management App (StudyFlow)
+# Product Backlog — StudyFlow Task Tracker
 
-**Project:** Student Academic Management App (Mobile & Web)  
+**Project:** StudyFlow Task Tracker (Academic Activity & Task Management App)  
 **Repository:** `Agile-Methodology-BIT329-Studyflow-task-tracker`  
-**Backlog Owner:** Member 1 (Backlog Lead) — Simon Kweku Hagan  
-
----
-
-## Product Vision
-A mobile and web application that helps students organize their academic activities in one place—combining class timetable management, daily/weekly schedule views, class and exam reminders, exam countdowns, study planning, and timely notifications.
+**Backlog Lead:** Member 1 — Simon Kweku Hagan (`BC/ITS/24/270` / `simonhagan20`)  
+**Planning Lead:** Member 2 — David Mensah (`BC/ITS/24/267` / `davemen315@gmail.com`)  
 
 ---
 
 ## Kanban Board Alignment
 Per [README.md](./README.md), this backlog feeds the 5-column GitHub Projects board:
 - **Backlog** (no WIP limit)
-- **Ready** (WIP limit: **3** — top 3 prioritized stories are staged here)
+- **Ready** (WIP limit: **3** — top 3 stories staged here)
 - **In Progress** (WIP limit: **2**)
 - **In Review** (WIP limit: **2**)
 - **Done** (no WIP limit)
 
 ---
 
-## Backlog Summary Table
+## Refined Backlog Summary (Planning Poker Estimates)
 
-| ID | Epic | Story Title | Priority | Points | Initial Status | Suggested Branch |
-| --- | --- | --- | --- | --- | --- | --- |
-| US-01 | Foundation | Base Folder Structure, App Shell & Responsive CSS | Must Have | 3 | Ready | `story-1-layout-skeleton` |
-| US-02 | Foundation | Local Data Persistence & State Management | Must Have | 3 | Ready | `story-2-local-persistence` |
-| US-03 | Timetable | Add, Edit & Delete Courses and Class Sessions | Must Have | 5 | Ready | `story-3-course-timetable-crud` |
-| US-04 | Timetable | Timetable Time-Slot Conflict Detection | Should Have | 3 | Backlog | `story-4-conflict-detection` |
-| US-05 | Timetable | Semester / Academic Term Configuration | Could Have | 2 | Backlog | `story-5-semester-setup` |
-| US-06 | Schedule Views | Daily Schedule (Today's Agenda) View | Must Have | 3 | Backlog | `story-6-daily-schedule-view` |
-| US-07 | Schedule Views | Weekly Timetable Grid View (Web & Mobile) | Must Have | 5 | Backlog | `story-7-weekly-grid-view` |
-| US-08 | Schedule Views | Current & Next Class Live Highlight | Should Have | 2 | Backlog | `story-8-live-class-highlight` |
-| US-09 | Schedule Views | Filter Schedule by Course or Activity Type | Could Have | 2 | Backlog | `story-9-schedule-filters` |
-| US-10 | Reminders | Configurable Class Reminders (Lead Time) | Must Have | 3 | Backlog | `story-10-class-reminders` |
-| US-11 | Reminders | Exam Reminder Rules & Multi-Stage Alerts | Must Have | 3 | Backlog | `story-11-exam-reminders` |
-| US-12 | Reminders | Snooze, Dismiss & Quiet Hours for Reminders | Should Have | 3 | Backlog | `story-12-snooze-quiet-hours` |
-| US-13 | Exams & Study | Add & Manage Exams with Live Countdowns | Must Have | 3 | Backlog | `story-13-exam-countdowns` |
-| US-14 | Exams & Study | Study Session Planner Linked to Exams | Must Have | 5 | Backlog | `story-14-study-planner` |
-| US-15 | Exams & Study | Study Topic Checklist & Readiness Progress | Should Have | 3 | Backlog | `story-15-study-checklist` |
-| US-16 | Exams & Study | Weekly Study Load & Exam Proximity Overview | Could Have | 3 | Backlog | `story-16-study-load-overview` |
-| US-17 | Notifications | In-App Notification Center & Unread Badge | Must Have | 3 | Backlog | `story-17-notification-center` |
-| US-18 | Notifications | Web Push & Mobile Notification Delivery | Must Have | 5 | Backlog | `story-18-push-notifications` |
-| US-19 | Notifications | Granular Notification Preferences & Toggles | Should Have | 2 | Backlog | `story-19-notification-settings` |
-| US-20 | Foundation | Cross-Device Account Sync (Web & Mobile) | Could Have | 8 | Backlog | `story-20-cross-device-sync` |
-
-**Total Stories:** 20 | **Total Story Points:** 69
+| ID | Story Title | Priority | Story Points | Initial Status | Suggested Branch |
+| --- | --- | --- | --- | --- | --- |
+| #1 | Project Setup & Responsive Layout Skeleton | Must Have | 2 | Ready | `story-1-layout-skeleton` |
+| #2 | Add a New Academic Task | Must Have | 3 | Ready | `story-2-add-task` |
+| #3 | Mark Task as Completed & Track | Must Have | 2 | Ready | `story-3-complete-task` |
+| #4 | Edit or Delete an Existing Task | Must Have | 3 | Backlog | `story-4-edit-delete-task` |
+| #5 | Filter & Search Tasks by Course, Status and Priority | Should Have | 5 | Backlog | `story-5-filter-search` |
+| #6 | Overdue & Due-Soon Visual Alerts | Should Have | 5 | Backlog | `story-6-due-alerts` |
+| #7 | Persistent Storage & JSON Export/Import | Must Have | 8 | Backlog | `story-7-persistence-json` |
+| #8 | Multi-Criteria Smart Sorting & Workload Summary View | Could Have | 13 | Backlog | `story-8-smart-sorting-summary` |
+| **Total** | **8 Stories** | | **41** | | |
 
 ---
 
-## Detailed Epics & User Stories
+## Detailed User Stories & Acceptance Criteria
 
-### Epic 1: Project Foundation & Core Layout
-
-#### US-01: Base Folder Structure, App Shell & Responsive CSS
-- **Priority:** Must Have | **Estimate:** 3 pts | **Status:** `Ready` | **Branch:** `story-1-layout-skeleton`
+### Story #1: Project Setup & Responsive Layout Skeleton
+- **Priority:** Must Have | **Story Points:** 2 | **Initial Status:** `Ready` | **Branch:** `story-1-layout-skeleton`
 - **User Story:**  
-  As a **student**, I want a clean, responsive app layout that works seamlessly on both desktop web and mobile screens, so that I can navigate my academic tools from any device.
+  As a **student**, I want a clean, responsive application layout that works on both desktop and mobile screens, so that I can manage my academic tasks comfortably on any device.
 - **Acceptance Criteria:**
-  - [ ] Repository has an organized base folder structure (e.g., `src/`, `styles/`, `components/`, `pages/`, `utils/`).
-  - [ ] Responsive navigation shell renders a sidebar/top bar on desktop and a bottom navigation bar or drawer on mobile (`< 768px`).
-  - [ ] Core navigation links exist for: **Dashboard/Today**, **Timetable**, **Weekly View**, **Exams & Study**, and **Notifications/Settings**.
-  - [ ] Base CSS variables/design tokens (colors, typography, spacing) are defined consistently.
+  - [ ] Base folder structure is created (`index.html`, `styles/`, `scripts/` or `src/`).
+  - [ ] Responsive layout renders a clean header, task creation area, filter/search bar, and task list container on desktop (`>= 768px`) and mobile (`< 768px`).
+  - [ ] Consistent CSS design tokens (colors, typography, spacing) are applied without horizontal overflow.
 
-#### US-02: Local Data Persistence & State Management
-- **Priority:** Must Have | **Estimate:** 3 pts | **Status:** `Ready` | **Branch:** `story-2-local-persistence`
+### Story #2: Add a New Academic Task
+- **Priority:** Must Have | **Story Points:** 3 | **Initial Status:** `Ready` | **Branch:** `story-2-add-task`
 - **User Story:**  
-  As a **student**, I want my classes, exams, study plans, and preferences saved automatically in the app, so that I do not lose my schedule when I refresh or reopen the app.
+  As a **student**, I want to add a new academic task with a title, course code, due date, and priority, so that I can keep all my assignments, classes, and exam prep in one place.
 - **Acceptance Criteria:**
-  - [ ] Courses, timetable slots, exams, study tasks, and notification settings persist across browser/app reloads.
-  - [ ] Data schema includes versioning/defaults so new users start with a clean empty state (or optional sample data toggle).
-  - [ ] Export/import JSON backup helper is available for data safety before cloud sync is added.
+  - [ ] Task creation form includes: Title (required), Course Code, Due Date, and Priority (`Low`, `Medium`, `High`).
+  - [ ] Submitting with an empty title is blocked with a clear validation message.
+  - [ ] Newly added task immediately appears in the task list with default status `Pending`.
+  - [ ] Form resets cleanly after a task is added.
 
-#### US-20: Cross-Device Account Sync (Web & Mobile)
-- **Priority:** Could Have | **Estimate:** 8 pts | **Status:** `Backlog` | **Branch:** `story-20-cross-device-sync`
+### Story #3: Mark Task as Completed & Track
+- **Priority:** Must Have | **Story Points:** 2 | **Initial Status:** `Ready` | **Branch:** `story-3-complete-task`
 - **User Story:**  
-  As a **student using both a laptop and a phone**, I want to sign in and sync my academic data across devices, so that updates made on web appear on mobile and vice versa.
+  As a **student**, I want to mark tasks as completed and see my completion progress, so that I know what I have finished and what remains.
 - **Acceptance Criteria:**
-  - [ ] Student can register/sign in with email and password (or OAuth).
-  - [ ] Timetable, exams, study sessions, and notification preferences sync to a backend store.
-  - [ ] Offline edits queue and reconcile without data loss when connectivity returns.
+  - [ ] Each task item has a checkbox/toggle to switch between `Pending` and `Completed`.
+  - [ ] Completed tasks show clear visual distinction (e.g., strikethrough text and muted styling).
+  - [ ] A live progress counter updates immediately (e.g., `3 of 7 tasks completed`).
+
+### Story #4: Edit or Delete an Existing Task
+- **Priority:** Must Have | **Story Points:** 3 | **Initial Status:** `Backlog` | **Branch:** `story-4-edit-delete-task`
+- **User Story:**  
+  As a **student**, I want to edit or delete any existing task, so that I can correct mistakes or update deadlines when lecturers change schedules.
+- **Acceptance Criteria:**
+  - [ ] Clicking **Edit** allows updating the task's title, course code, due date, and priority, with the same validation as Story #2.
+  - [ ] Saving edits updates the task in place; canceling discards unsaved changes.
+  - [ ] Clicking **Delete** removes the task after confirmation (or provides undo feedback) and updates the task counter.
+
+### Story #5: Filter & Search Tasks by Course, Status and Priority
+- **Priority:** Should Have | **Story Points:** 5 | **Initial Status:** `Backlog` | **Branch:** `story-5-filter-search`
+- **User Story:**  
+  As a **student**, I want to filter my tasks by course, status, or priority and search by keyword, so that I can quickly find what I need during busy weeks.
+- **Acceptance Criteria:**
+  - [ ] Filter controls support Status (`All`, `Pending`, `Completed`), Priority (`All`, `High`, `Medium`, `Low`), and Course Code.
+  - [ ] Search input filters tasks in real time (case-insensitive) by title or course code.
+  - [ ] Multiple filters and search combine accurately, and a **Reset Filters** action restores the full list.
+  - [ ] An empty-state message displays when no tasks match the active filters.
+
+### Story #6: Overdue & Due-Soon Visual Alerts
+- **Priority:** Should Have | **Story Points:** 5 | **Initial Status:** `Backlog` | **Branch:** `story-6-due-alerts`
+- **User Story:**  
+  As a **student**, I want overdue and due-soon tasks highlighted with clear visual alerts, so that I never miss an upcoming deadline or exam.
+- **Acceptance Criteria:**
+  - [ ] Pending tasks with a due date in the past display an **Overdue** badge/highlight.
+  - [ ] Pending tasks due within the next 48 hours (or today/tomorrow) display a **Due Soon** badge/highlight.
+  - [ ] Completed tasks do not show overdue or due-soon warning badges.
+  - [ ] A summary banner or count shows how many tasks are currently overdue or due soon.
+
+### Story #7: Persistent Storage & JSON Export/Import
+- **Priority:** Must Have | **Story Points:** 8 | **Initial Status:** `Backlog` | **Branch:** `story-7-persistence-json`
+- **User Story:**  
+  As a **student**, I want my tasks saved automatically in local storage and be able to export or import them as JSON, so that I never lose my academic schedule and can back it up.
+- **Acceptance Criteria:**
+  - [ ] All task additions, edits, completions, and deletions persist automatically in `localStorage` across page reloads.
+  - [ ] **Export JSON** downloads a valid `.json` backup file containing all current tasks.
+  - [ ] **Import JSON** validates the file structure, rejects malformed/broken JSON with a clear error message, and handles missing or duplicate task IDs without crashing.
+
+### Story #8: Multi-Criteria Smart Sorting & Workload Summary View
+- **Priority:** Could Have | **Story Points:** 13 | **Initial Status:** `Backlog` | **Branch:** `story-8-smart-sorting-summary`
+- **User Story:**  
+  As a **student**, I want smart multi-criteria sorting and a workload summary grouped by course, so that I can prioritize urgent work and balance effort across my courses.
+- **Acceptance Criteria:**
+  - [ ] Tasks can be sorted by multi-criteria rules (e.g., Due Date ascending → Priority descending → Course Code), gracefully placing tasks with missing due dates at the end.
+  - [ ] Workload Summary panel groups tasks by Course Code (case-insensitive, e.g., `bit329` and `BIT329` combined) showing total, pending, completed, and overdue counts.
+  - [ ] Summary view updates dynamically whenever tasks are added, edited, completed, deleted, or imported.
 
 ---
 
-### Epic 2: Class Timetable Management
+## Planning Poker Reasoning for the Two Largest Estimates
 
-#### US-03: Add, Edit & Delete Courses and Class Sessions
-- **Priority:** Must Have | **Estimate:** 5 pts | **Status:** `Ready` | **Branch:** `story-3-course-timetable-crud`
-- **User Story:**  
-  As a **student**, I want to add, edit, and delete my courses and their recurring weekly class sessions (day, start/end time, room/link, lecturer, color tag), so that my timetable stays accurate all semester.
-- **Acceptance Criteria:**
-  - [ ] Form validates required fields: Course Code/Name, Day(s) of Week, Start Time, End Time (`end > start`).
-  - [ ] Optional fields supported: Location/Room or Online Meeting Link, Lecturer Name, Session Type (Lecture, Lab, Tutorial), and Color Tag.
-  - [ ] Editing a course or session updates all corresponding schedule views immediately.
-  - [ ] Deleting a course prompts for confirmation and removes associated class sessions.
+1. **Story #8 — Multi-Criteria Smart Sorting & Workload Summary View (13 Story Points):**  
+   Highest complexity and edge-case density in the backlog. Requires chaining multi-criteria sort comparators (due date, priority, course), normalizing course codes case-insensitively when grouping, aggregating workload counts per course, and safely handling tasks with empty or missing due dates.
 
-#### US-04: Timetable Time-Slot Conflict Detection
-- **Priority:** Should Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-4-conflict-detection`
-- **User Story:**  
-  As a **student**, I want to be warned when a new or edited class session overlaps with an existing class or study session, so that I avoid double-booking myself.
-- **Acceptance Criteria:**
-  - [ ] When saving a class session that overlaps an existing slot on the same day, a clear warning displays the conflicting course and time.
-  - [ ] User can either adjust the time or explicitly confirm saving despite the overlap.
-
-#### US-05: Semester / Academic Term Configuration
-- **Priority:** Could Have | **Estimate:** 2 pts | **Status:** `Backlog` | **Branch:** `story-5-semester-setup`
-- **User Story:**  
-  As a **student**, I want to define my current semester start and end dates, so that my timetable and countdowns reflect the active academic term.
-- **Acceptance Criteria:**
-  - [ ] User can set Term Name, Start Date, and End Date in settings.
-  - [ ] Option to archive or clear a previous semester's timetable when starting a new term.
+2. **Story #7 — Persistent Storage & JSON Export/Import (8 Story Points):**  
+   Goes well beyond simple UI CRUD. Requires automatic `localStorage` synchronization, file download generation for JSON export, and defensive parsing/validation for JSON import so malformed files, missing fields, or duplicate IDs are handled gracefully without crashing the app.
 
 ---
 
-### Epic 3: Daily & Weekly Schedule Views
+## Release Forecast & Stated Assumptions
 
-#### US-06: Daily Schedule (Today's Agenda) View
-- **Priority:** Must Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-6-daily-schedule-view`
-- **User Story:**  
-  As a **student**, I want a focused daily schedule view showing today's classes, study sessions, and upcoming deadlines in chronological order, so that I know exactly what I need to do today.
-- **Acceptance Criteria:**
-  - [ ] Displays all classes, planned study blocks, and exams for the selected date in chronological order.
-  - [ ] Includes date navigation (Previous Day, Today, Next Day) and a quick date picker.
-  - [ ] Shows an encouraging empty state when no activities are scheduled for that day.
+**Total Backlog Size:** 41 Story Points (8 Stories)
 
-#### US-07: Weekly Timetable Grid View (Web & Mobile)
-- **Priority:** Must Have | **Estimate:** 5 pts | **Status:** `Backlog` | **Branch:** `story-7-weekly-grid-view`
-- **User Story:**  
-  As a **student**, I want a visual weekly timetable grid (Monday–Sunday with hourly time slots), so that I can see my full week's workload and free time at a glance.
-- **Acceptance Criteria:**
-  - [ ] Desktop displays a 7-day (or configurable 5/7-day) time-blocked grid with color-coded course blocks.
-  - [ ] Mobile displays a responsive day-selector strip + scrollable timeline or horizontal swipeable grid without cramped text.
-  - [ ] Clicking/tapping any block opens a detail popover/modal with room, lecturer, and quick Edit/Delete actions.
+| Scenario | Assumed Velocity | Estimated Duration | Target Completion (from Dec 22, 2026) |
+| --- | --- | --- | --- |
+| **Best-Case** | 14 pts / week | ~3 weeks (2.93 wks) | Week 3 |
+| **Most Likely** | 10 pts / week | ~5 weeks (4.10 wks) | Week 5 |
+| **Worst-Case** | 6 pts / week | ~7 weeks (6.83 wks) | Week 7 |
 
-#### US-08: Current & Next Class Live Highlight
-- **Priority:** Should Have | **Estimate:** 2 pts | **Status:** `Backlog` | **Branch:** `story-8-live-class-highlight`
-- **User Story:**  
-  As a **student**, I want my currently ongoing class and my next upcoming class highlighted with a time indicator, so that I can quickly check where I need to be right now.
-- **Acceptance Criteria:**
-  - [ ] Current time indicator line appears on today's schedule.
-  - [ ] Ongoing class card shows an "In Progress" badge and remaining minutes.
-  - [ ] Next class card shows "Up Next in X min" (or hours).
-
-#### US-09: Filter Schedule by Course or Activity Type
-- **Priority:** Could Have | **Estimate:** 2 pts | **Status:** `Backlog` | **Branch:** `story-9-schedule-filters`
-- **User Story:**  
-  As a **student**, I want to filter my daily and weekly views by course or activity type (Classes, Study Sessions, Exams), so that I can focus on specific commitments when needed.
-- **Acceptance Criteria:**
-  - [ ] Filter chips allow toggling visibility of Classes, Study Sessions, Exams, or specific courses.
-  - [ ] Active filters are clearly indicated and can be reset with one click.
-
----
-
-### Epic 4: Class & Exam Reminders
-
-#### US-10: Configurable Class Reminders (Lead Time)
-- **Priority:** Must Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-10-class-reminders`
-- **User Story:**  
-  As a **student**, I want to set default and per-class reminder lead times (e.g., 10, 15, 30, or 60 minutes before class), so that I never walk into a lecture or join an online class late.
-- **Acceptance Criteria:**
-  - [ ] Global default class reminder lead time is configurable (e.g., 15 min before).
-  - [ ] Individual class sessions can override the default lead time or disable reminders.
-  - [ ] Reminder triggers at the exact scheduled lead time with course name, time, and room/link.
-
-#### US-11: Exam Reminder Rules & Multi-Stage Alerts
-- **Priority:** Must Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-11-exam-reminders`
-- **User Story:**  
-  As a **student**, I want multi-stage reminders for upcoming exams (e.g., 1 week before, 1 day before, and 2 hours before), so that I have enough time to prepare and arrive on time.
-- **Acceptance Criteria:**
-  - [ ] Users can select one or more reminder intervals per exam (e.g., 7 days, 3 days, 1 day, 2 hours before).
-  - [ ] Exam reminder payload includes exam title, date/time, venue/seat info, and countdown remaining.
-
-#### US-12: Snooze, Dismiss & Quiet Hours for Reminders
-- **Priority:** Should Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-12-snooze-quiet-hours`
-- **User Story:**  
-  As a **student**, I want to snooze or dismiss reminders and set quiet hours (e.g., 11 PM – 6 AM), so that alerts stay helpful without disturbing my sleep or focus.
-- **Acceptance Criteria:**
-  - [ ] Active reminders offer **Dismiss** and **Snooze** (e.g., 5 min, 10 min, 30 min) actions.
-  - [ ] Quiet Hours setting suppresses non-urgent reminders during the configured time window.
-
----
-
-### Epic 5: Exam Countdowns & Study Planning
-
-#### US-13: Add & Manage Exams with Live Countdowns
-- **Priority:** Must Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-13-exam-countdowns`
-- **User Story:**  
-  As a **student**, I want to add my upcoming exams and see live countdowns (days, hours, minutes remaining) sorted by urgency, so that I always know which exam is closest.
-- **Acceptance Criteria:**
-  - [ ] User can create/edit/delete an exam with Course, Exam Title (e.g., Midterm, Final), Date, Start Time, Duration, and Venue.
-  - [ ] Countdown cards display days/hours remaining and color-code urgency (e.g., `< 3 days` high priority, `< 7 days` medium).
-  - [ ] Past exams automatically move to a "Completed" section instead of cluttering active countdowns.
-
-#### US-14: Study Session Planner Linked to Exams
-- **Priority:** Must Have | **Estimate:** 5 pts | **Status:** `Backlog` | **Branch:** `story-14-study-planner`
-- **User Story:**  
-  As a **student**, I want to schedule dedicated study blocks linked to my courses and upcoming exams, so that I systematically prepare before exam day.
-- **Acceptance Criteria:**
-  - [ ] User can create a study session with Title/Topic, Linked Course or Exam, Date, Start Time, Duration, and Notes.
-  - [ ] Planned study sessions appear on both the **Daily Schedule** and **Weekly Timetable** views.
-  - [ ] User can mark a study session as **Completed** or **Reschedule** it if missed.
-
-#### US-15: Study Topic Checklist & Readiness Progress
-- **Priority:** Should Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-15-study-checklist`
-- **User Story:**  
-  As a **student**, I want a topic/syllabus checklist for each exam that tracks my completion percentage, so that I can measure how prepared I am.
-- **Acceptance Criteria:**
-  - [ ] Each exam supports adding, reordering, checking off, and deleting study topics.
-  - [ ] Exam card displays a visual progress bar (e.g., `4/8 topics completed — 50%`).
-
-#### US-16: Weekly Study Load & Exam Proximity Overview
-- **Priority:** Could Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-16-study-load-overview`
-- **User Story:**  
-  As a **student**, I want a summary of total planned vs. completed study hours per week alongside upcoming exam dates, so that I can balance my study workload.
-- **Acceptance Criteria:**
-  - [ ] Displays total scheduled study hours vs. completed study hours for the current week.
-  - [ ] Highlights courses with an exam within 7 days that have 0 scheduled study hours.
-
----
-
-### Epic 6: Notifications System
-
-#### US-17: In-App Notification Center & Unread Badge
-- **Priority:** Must Have | **Estimate:** 3 pts | **Status:** `Backlog` | **Branch:** `story-17-notification-center`
-- **User Story:**  
-  As a **student**, I want an in-app notification center with an unread count badge and notification history, so that I can review missed class, exam, or study alerts in one place.
-- **Acceptance Criteria:**
-  - [ ] Bell icon in the header/nav displays an unread count badge when new notifications arrive.
-  - [ ] Clicking the bell opens a notification feed grouped by Today / Earlier.
-  - [ ] Users can mark individual notifications as read, "Mark all as read," or clear history.
-
-#### US-18: Web Push & Mobile Notification Delivery
-- **Priority:** Must Have | **Estimate:** 5 pts | **Status:** `Backlog` | **Branch:** `story-18-push-notifications`
-- **User Story:**  
-  As a **student**, I want to receive native browser/mobile push notifications even when the app tab is in the background, so that I never miss an urgent class or exam alert.
-- **Acceptance Criteria:**
-  - [ ] App requests notification permission gracefully with an explanation banner (not immediately on first load without context).
-  - [ ] Uses Web Notifications API / Service Worker (and mobile push bridge if native/PWA) to deliver alerts when permitted.
-  - [ ] Clicking a notification opens the app directly to the relevant class, exam, or schedule view.
-
-#### US-19: Granular Notification Preferences & Toggles
-- **Priority:** Should Have | **Estimate:** 2 pts | **Status:** `Backlog` | **Branch:** `story-19-notification-settings`
-- **User Story:**  
-  As a **student**, I want to toggle notifications independently by category (Class Reminders, Exam Alerts, Study Session Reminders, Daily Morning Summary), so that I only receive the alerts I find useful.
-- **Acceptance Criteria:**
-  - [ ] Settings page provides independent toggles for each notification category and delivery channel (In-App vs. Push).
-  - [ ] Optional "Daily Morning Digest" time picker summarizes today's classes and exams at a chosen hour.
-
----
-
-## Recommended Implementation Sequence (Milestones)
-
-1. **Milestone 1 — Core Foundation & Timetable (MVP Core):** `US-01`, `US-02`, `US-03`, `US-06`, `US-07`
-2. **Milestone 2 — Exams, Study Planning & Reminders:** `US-13`, `US-14`, `US-10`, `US-11`, `US-17`
-3. **Milestone 3 — Smart Scheduling & Push Notifications:** `US-04`, `US-08`, `US-12`, `US-15`, `US-18`, `US-19`
-4. **Milestone 4 — Polish & Cross-Device Sync:** `US-05`, `US-09`, `US-16`, `US-20`
+### Explicit Forecast Assumptions
+1. **No historical velocity data yet:** This is the team's first week using this Kanban workflow, so velocity is estimated rather than empirically measured.
+2. **Team capacity:** 4 team members working part-time alongside coursework, with WIP limits enforced (`Ready: 3`, `In Progress: 2`, `In Review: 2`).
+3. **Cadence:** Progress is measured in **1-week intervals**, with 10 pts/week selected as the most likely sustainable pace.
+4. **Scope stability:** Forecast assumes all 8 stories (41 pts) remain in scope without mid-release additions.

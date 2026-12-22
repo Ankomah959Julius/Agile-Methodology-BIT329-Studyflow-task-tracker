@@ -28,6 +28,8 @@ GitHub Projects visually flags WIP limit breaches rather than blocking moves, so
 
 ## Estimation - Planning Poker Results
 
+Full user stories, acceptance criteria, and forecast assumptions are maintained in [BACKLOG.md](./BACKLOG.md).
+
 We used Planning Poker to estimate all 8 stories. Total = 41 story points.
 
 | Story | Title | Points |
