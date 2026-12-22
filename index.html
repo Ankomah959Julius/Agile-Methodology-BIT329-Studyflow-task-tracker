@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9eff8">
+<title>StudyFlow — Student Academic Task Tracker</title>
+<style>
+:root{
+  --outer:#e8eef7;
+  --shell:#ffffff;
+  --panel:#f7f9fc;
+  --ice:#edf2f9;
+  --ink:#1f2937;
+  --slate:#2c384e;
+  --muted:#8a94a6;
+  --line:#e8edf4;
+  --pink-soft:#fef2f2;--pink-ink:#dc2626;
+  --green-soft:#ecfdf5;--green-ink:#059669;
+  --blue-soft:#eff6ff;--blue-ink:#1d4ed8;
+  --orange-soft:#fff7ed;--orange-ink:#c2410c;
+  --purple-soft:#f3e8ff;--purple-ink:#7e22ce;
+  --shadow-shell:0 24px 60px rgba(31,41,55,.08);
+  --shadow-card:0 4px 18px rgba(31,41,55,.04);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--outer);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+/* Auth Screen */
+.auth-screen{min-height:100vh;display:none;flex-direction:column;align-items:center;background:#f7f9ff;position:relative;overflow-x:hidden;padding:0 16px 40px}
+.auth-screen.show{display:flex}
+.auth-hero{position:absolute;top:0;left:0;right:0;height:330px;background:url("assets/login-hero.jpg") center 28%/cover no-repeat;z-index:0}
+.auth-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(247,249,255,.15) 0%,rgba(247,249,255,.65) 58%,#f7f9ff 100%)}
+.auth-content{position:relative;z-index:1;width:min(420px,100%);margin-top:195px;text-align:center}
+.auth-brand-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid #e2e8f5;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:800;color:var(--slate);margin-bottom:14px;box-shadow:0 6px 20px rgba(27,42,74,.08)}
+.auth-title{font-size:31px;font-weight:800;letter-spacing:-.8px;margin:0 0 8px;color:#111827}
+.auth-subtitle{font-size:13px;color:#64748b;margin:0 auto 22px;max-width:320px;line-height:1.5}
+.auth-card{background:#eef2fb;border:1px solid #e0e7f6;border-radius:22px;padding:24px;width:100%;box-shadow:0 20px 50px rgba(27,42,74,.09);text-align:left}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.65);padding:4px;border-radius:12px;margin-bottom:16px}
+.auth-tabs button{border:0;background:transparent;padding:8px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted)}
+.auth-tabs button.active{background:#fff;color:var(--slate);box-shadow:0 2px 8px rgba(24,34,48,.06)}
+.input-icon-wrap{display:flex;align-items:center;gap:9px;background:#f7f9fe;border:1px solid #dce4f4;border-radius:11px;padding:0 12px}
+.input-icon-wrap svg{width:16px;height:16px;stroke:#64748b;fill:none;stroke-width:1.8;flex-shrink:0}
+.input-icon-wrap input{border:0!important;background:transparent!important;padding:11px 0!important;width:100%;font-size:13px;color:var(--ink);outline:none}
+.eye-btn{border:0;background:none;padding:4px;display:grid;place-items:center;color:#64748b}
+.btn-gradient{width:100%;border:0;border-radius:99px;padding:12px 18px;font-size:13px;font-weight:750;color:#fff;background:linear-gradient(90deg,#0b2c5d 0%,#5f3b1f 62%,#9a4a09 100%);box-shadow:0 10px 24px rgba(11,44,93,.22);margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.auth-error{display:none;background:var(--pink-soft);color:var(--pink-ink);border-radius:11px;padding:10px 12px;font-size:12px;margin:10px 0}
+.auth-error.show{display:block}
+.auth-notice{display:none;background:#fff;color:#1e3a6d;border:1px solid #cddaf2;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.5;margin:10px 0}
+.auth-notice.show{display:block}
+.auth-notice strong{display:block;margin-bottom:4px;font-size:13px}
+.auth-notice .resend-link{border:0;background:none;padding:0;margin-top:6px;color:var(--slate);font-weight:700;font-size:12px;text-decoration:underline}
+.auth-divider{text-align:center;font-size:10px;letter-spacing:.8px;font-weight:750;color:var(--muted);margin:16px 0 12px;position:relative}
+.auth-divider:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#d8e1f0}
+.auth-divider span{background:#eef2fb;padding:0 10px;position:relative}
+
+/* Wireframes / Overview Shell */
+.app-wrap{padding:22px}
+.app-wrap.hidden{display:none}
+.app{max-width:1240px;margin:0 auto;background:var(--shell);border-radius:26px;box-shadow:var(--shadow-shell);display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 44px);overflow:hidden}
+
+/* Sidebar (Backlog-aligned pages only) */
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:26px 16px 20px;display:flex;flex-direction:column}
+.brand{text-align:center;font-size:18px;font-weight:800;letter-spacing:-.4px;color:var(--slate);margin-bottom:28px}
+.nav{display:grid;gap:6px}
+.nav button{border:0;background:transparent;color:#7b8698;text-align:left;padding:11px 16px;border-radius:99px;display:flex;align-items:center;gap:11px;font-size:13px;font-weight:600;transition:all .15s ease}
+.nav button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}
+.nav button:hover{background:#f3f6fb;color:var(--slate)}
+.nav button.active{background:var(--slate);color:#fff;font-weight:650;box-shadow:0 8px 18px rgba(44,56,78,.2)}
+
+.side-promo{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.promo-bars{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:38px;margin-bottom:10px}
+.promo-bars span{width:7px;border-radius:4px;background:#cbd5e1}
+.promo-bars span:nth-child(1){height:16px}
+.promo-bars span:nth-child(2){height:26px;background:var(--slate)}
+.promo-bars span:nth-child(3){height:34px;background:#94a3b8}
+.promo-bars span:nth-child(4){height:22px}
+.side-promo small{display:block;font-size:11px;color:var(--muted);margin-bottom:10px}
+.side-promo button{width:100%;border:1px solid var(--line);background:#fff;color:var(--slate);border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700}
+.side-promo button:hover{background:#f1f5f9}
+
+/* Main Content */
+main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.search-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 15px;width:min(300px,100%)}
+.search-pill input{border:0;background:transparent;outline:none;font-size:12px;width:100%;color:var(--ink)}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 5px}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+.user-name{font-size:12px;font-weight:700;color:var(--ink)}
+
+.page{display:none}
+.page.active{display:block}
+.overview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.overview-title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.overview-title-row h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--slate)}
+.date-badge{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-outline{background:#fff;border:1px solid var(--line);color:var(--slate);border-radius:99px;padding:8px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn-dark{background:var(--slate);border:0;color:#fff;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:700}
+.btn-sm{padding:5px 10px;font-size:11px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);font-weight:650}
+.btn-sm.danger{color:var(--pink-ink);border-color:#fecaca;background:#fff}
+
+/* Top Bento Row */
+.bento-top{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-card);min-width:0}
+.card-title{font-size:14px;font-weight:750;color:var(--slate);margin:0 0 14px}
+
+.dist-grid{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px}
+.donut-wrap{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.donut-center{position:absolute;text-align:center}
+.donut-center strong{display:block;font-size:22px;font-weight:800;color:var(--slate);line-height:1.1}
+.donut-center span{font-size:10px;color:var(--muted);font-weight:600}
+
+.legend-list{display:grid;gap:11px}
+.legend-item{display:flex;align-items:center;gap:9px}
+.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--slate);flex-shrink:0}
+.legend-dot.mid{background:#dc2626}
+.legend-dot.light{background:#f59e0b}
+.legend-item strong{display:block;font-size:14px;color:var(--slate);line-height:1.1}
+.legend-item small{font-size:11px;color:var(--muted)}
+
+/* 2x2 Mini Stat Grid */
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ice-card{background:var(--ice);border-radius:16px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;min-height:104px}
+.ice-card strong{font-size:21px;font-weight:800;color:var(--slate)}
+.ice-card span{font-size:11px;color:var(--muted);font-weight:600}
+.spark{width:100%;height:34px;margin-top:6px}
+.more-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;text-align:center}
+.more-ico{width:32px;height:32px;border-radius:50%;background:var(--ice);color:var(--slate);display:grid;place-items:center;font-weight:800}
+.more-card span{font-size:12px;font-weight:700;color:var(--slate)}
+
+/* Filter & Sort Toolbar (Stories #5 & #8) */
+.filter-bar{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr auto;gap:10px;margin-bottom:14px;align-items:end}
+.filter-bar label{display:block;font-size:10px;font-weight:750;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+.filter-bar select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--ink);outline:none}
+
+/* Task Rows */
+.task-list{display:grid;gap:8px}
+.task-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.task-row.done{background:#f9fbfd;opacity:.75}
+.task-row.is-overdue{border-left:4px solid var(--pink-ink)}
+.task-row.is-due-soon{border-left:4px solid var(--orange-ink)}
+.task-left{display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1}
+.task-check{width:17px;height:17px;margin-top:2px;accent-color:var(--slate);cursor:pointer}
+.task-title{font-size:13px;font-weight:700;color:var(--slate);word-break:break-word}
+.task-row.done .task-title{text-decoration:line-through;color:var(--muted)}
+.task-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center}
+.task-actions{display:flex;gap:6px;flex-shrink:0}
+
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:750;white-space:nowrap}
+.pill-blue{background:var(--blue-soft);color:var(--blue-ink)}
+.pill-green{background:var(--green-soft);color:var(--green-ink)}
+.pill-pink{background:var(--pink-soft);color:var(--pink-ink)}
+.pill-orange{background:var(--orange-soft);color:var(--orange-ink)}
+.pill-purple{background:var(--purple-soft);color:var(--purple-ink)}
+.pill-overdue{background:#dc2626;color:#fff}
+.pill-due-soon{background:#f59e0b;color:#fff}
+
+/* Workload Summary Grid (Story #8) */
+.workload-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.course-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-card)}
+.course-card h3{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--slate);display:flex;justify-content:space-between;align-items:center}
+.course-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:12px}
+.course-stat{background:var(--panel);border-radius:10px;padding:8px 10px}
+.course-stat strong{display:block;font-size:16px;color:var(--slate)}
+.course-stat span{font-size:10px;color:var(--muted)}
+
+/* Calendar Grid */
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-dow{font-size:11px;font-weight:750;color:var(--muted);text-align:center;padding:4px 0}
+.cal-cell{min-height:92px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.cal-cell.other-month{opacity:.45}
+.cal-cell.is-today{background:var(--ice);border-color:#bfd0ea}
+.cal-num{font-size:11px;font-weight:800;color:var(--slate)}
+.cal-chip{font-size:10px;font-weight:700;padding:3px 6px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;width:100%}
+.cal-chip.done{text-decoration:line-through;opacity:.65}
+.cal-chip.overdue{background:var(--pink-soft);color:var(--pink-ink);border-color:#fecaca}
+.cal-chip.due-soon{background:var(--orange-soft);color:var(--orange-ink);border-color:#fed7aa}
+
+/* Reports */
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.bar-track{height:10px;background:var(--panel);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;background:var(--slate);border-radius:99px;transition:width .25s ease}
+.bar-fill.high{background:#dc2626}
+.bar-fill.med{background:#f59e0b}
+.bar-fill.low{background:#10b981}
+.rep-row{margin-bottom:12px}
+.rep-row:last-child{margin-bottom:0}
+.rep-row-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--slate)}
+.rep-table{width:100%;border-collapse:collapse;font-size:12px}
+.rep-table th{text-align:left;color:var(--muted);font-size:11px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.rep-table td{padding:10px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
+.rep-table tr:last-child td{border-bottom:0}
+
+@media(max-width:720px){.cal-grid{grid-template-columns:repeat(2,1fr)}.cal-dow{display:none}.rep-grid{grid-template-columns:1fr}}
+
+.empty-note{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Modals & Toast */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:25;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;border-radius:20px;padding:24px;width:min(420px,100%);box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.modal h2{font-size:18px;margin:0 0 14px}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:11px;font-weight:750;color:#647084}
+.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.form-err{color:var(--pink-ink);font-size:12px;margin-top:6px;display:none}
+.form-err.show{display:block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--slate);color:#fff;padding:11px 18px;border-radius:99px;font-size:12px;display:none;z-index:30}
+
+@media(max-width:960px){
+  .app-wrap{padding:10px}
+  .app{grid-template-columns:1fr}
+  .sidebar{border-right:0;border-bottom:1px solid var(--line);padding:14px}
+  .nav{display:flex;overflow:auto}
+  .side-promo{display:none}
+  .bento-top,.dist-grid{grid-template-columns:1fr}
+  .filter-bar{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .filter-bar{grid-template-columns:1fr}
+  .task-row{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+
+<section class="auth-screen show" id="authScreen">
+  <div class="auth-hero" aria-hidden="true"></div>
+  <div class="auth-content">
+    <div class="auth-brand-pill">🎓 StudyFlow · Student Academic Task Tracker</div>
+    <h1 class="auth-title" id="authHeading">Welcome Back</h1>
+    <p class="auth-subtitle" id="authSubheading">Sign in to access your academic dashboard and continue where you left off.</p>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button type="button" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+      <div class="auth-error" id="authError"></div>
+      <div class="auth-notice" id="authNotice"></div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>Email Address</label>
+          <div class="input-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input id="loginId" type="text" placeholder="name@university.edu" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="loginPassword" type="password" placeholder="••••••••" required>
+            <button type="button" class="eye-btn" onclick="togglePw('loginPassword')" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn-gradient" type="submit">Sign In →</button>
+        <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+        <button class="btn-outline" type="button" onclick="demoLogin()" style="width:100%;justify-content:center;padding:10px;border-radius:11px">Demo Student (David Mensah)</button>
+      </form>
+      <form id="registerForm" style="display:none" onsubmit="handleRegister(event)">
+        <div class="field"><label>FULL NAME</label><input id="regName" type="text" placeholder="e.g. Julius Ankomah" required></div>
+        <div class="field"><label>INDEX NUMBER</label><input id="regIndex" type="text" placeholder="e.g. BC/ITS/24/164" required></div>
+        <div class="field"><label>LEVEL / PROGRAMME</label><input id="regLevel" type="text" placeholder="e.g. Level 300 · University" value="Level 300 · University"></div>
+        <div class="field"><label>EMAIL</label><input id="regEmail" type="email" placeholder="e.g. student@university.edu" required></div>
+        <div class="field"><label>PASSWORD</label><input id="regPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required></div>
+        <button class="btn-gradient" type="submit">Create Student Account →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="app-wrap hidden" id="appWrap">
+  <div class="app" id="appShell">
+    <aside class="sidebar">
+      <div class="brand">StudyFlow</div>
+      <nav class="nav">
+        <button class="active" data-page="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          Overview
+        </button>
+        <button data-page="tasks">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          All Tasks
+        </button>
+        <button data-page="workload">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          Workload Summary
+        </button>
+        <button data-page="calendar">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Calendar
+        </button>
+        <button data-page="reports">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+          Reports
+        </button>
+        <button data-page="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="side-promo">
+        <div class="promo-bars"><span></span><span></span><span></span><span></span></div>
+        <small id="schoolTag">Level 300 · University</small>
+        <button type="button" onclick="logout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="search-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a94a6" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Search tasks by title or course..." oninput="render()">
+        </div>
+        <div class="top-right">
+          <button class="btn-outline" type="button" onclick="exportTasksJson()">Export JSON</button>
+          <label class="btn-outline" for="importInput">
+            Import JSON
+            <input id="importInput" type="file" accept=".json,application/json" hidden onchange="handleImportJson(event)">
+          </label>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">JA</div>
+            <span class="user-name" id="profileName">Julius Ankomah</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Page (Stories #1 - #8) -->
+      <section class="page active" id="dashboard">
+        <div class="overview-head">
+          <div class="overview-title-row">
+            <h1>Overview</h1>
+            <span class="date-badge" id="todayDate">📅 TUESDAY, 22 DECEMBER</span>
+          </div>
+          <div class="head-actions">
+            <button class="btn-dark" type="button" onclick="openTaskModal()">+ Add Task</button>
+          </div>
+        </div>
+
+        <div class="bento-top">
+          <div class="card">
+            <h2 class="card-title">Task Completion &amp; Alerts</h2>
+            <div class="dist-grid">
+              <div class="donut-wrap">
+                <svg width="132" height="132" viewBox="0 0 132 132">
+                  <circle cx="66" cy="66" r="50" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+                  <circle id="donutCompleted" cx="66" cy="66" r="50" fill="none" stroke="#2c384e" stroke-width="14" stroke-dasharray="0 314" transform="rotate(-90 66 66)"/>
+                </svg>
+                <div class="donut-center">
+                  <strong id="progressSummary">0 / 0</strong>
+                  <span>Completed</span>
+                </div>
+              </div>
+
+              <div class="legend-list">
+                <div class="legend-item"><span class="legend-dot"></span><div><strong id="statCompleted">0</strong><small>Completed Tasks</small></div></div>
+                <div class="legend-item"><span class="legend-dot mid"></span><div><strong id="statOverdue">0</strong><small>Overdue Alerts</small></div></div>
+                <div class="legend-item"><span class="legend-dot light"></span><div><strong id="statDueSoon">0</strong><small>Due Soon (48h)</small></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="ice-card">
+              <div><strong id="miniTotal">0</strong><br><span>Total Tasks</span></div>
+              <svg class="spark" viewBox="0 0 120 34" fill="none" stroke="#2c384e" stroke-width="2"><path d="M2 26 Q18 6 34 22 T68 18 T102 10 T118 20"/></svg>
+            </div>
+            <div class="ice-card">
+              <div><strong id="miniPending">0</strong><br><span>Pending Tasks</span></div>
+              <svg class="spark" viewBox="0 0 120 34" fill="none" stroke="#2c384e" stroke-width="2"><path d="M2 28 Q20 12 38 24 T74 22 T106 8 T118 24"/></svg>
+            </div>
+            <div class="ice-card">
+              <div><strong id="miniCourses">0</strong><br><span>Active Courses</span></div>
+              <svg class="spark" viewBox="0 0 120 34" fill="none" stroke="#2c384e" stroke-width="2"><path d="M2 24 Q22 8 42 20 T78 16 T118 22"/></svg>
+            </div>
+            <button class="more-card" type="button" onclick="showPage('workload')">
+              <div class="more-ico">📊</div>
+              <span>Workload Summary →</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="overview-head" style="margin-bottom:12px">
+            <h2 class="card-title" style="margin:0">Academic Tasks</h2>
+            <span id="visibleCount" style="font-size:12px;color:var(--muted);font-weight:600">0 shown</span>
+          </div>
+
+          <div class="filter-bar">
+            <div>
+              <label for="filterStatus">Status</label>
+              <select id="filterStatus" onchange="render()">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterPriority">Priority</label>
+              <select id="filterPriority" onchange="render()">
+                <option value="All">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterCourse">Course</label>
+              <select id="filterCourse" onchange="render()">
+                <option value="All">All Courses</option>
+              </select>
+            </div>
+            <div>
+              <label for="sortBy">Smart Sort</label>
+              <select id="sortBy" onchange="render()">
+                <option value="smart">Smart (Due Date → Priority → Course)</option>
+                <option value="due">Due Date (Earliest)</option>
+                <option value="priority">Priority (High → Low)</option>
+                <option value="course">Course Code (A–Z)</option>
+              </select>
+            </div>
+            <button class="btn-outline" type="button" onclick="resetFilters()">Reset</button>
+          </div>
+
+          <div id="overviewTaskList" class="task-list"></div>
+        </div>
+      </section>
+
+      <!-- All Tasks Page -->
+      <section class="page" id="tasks">
+        <div class="overview-head">
+          <div class="overview-title-row"><h1>All Tasks</h1></div>
+          <button class="btn-dark" type="button" onclick="openTaskModal()">+ Add Task</button>
+        </div>
+        <div class="card">
+          <div id="fullTaskList" class="task-list"></div>
+        </div>
+      </section>
+
+      <!-- Workload Summary Page (Story #8) -->
+      <section class="page" id="workload">
+        <div class="overview-head">
+          <div class="overview-title-row"><h1>Workload Summary by Course</h1></div>
+          <button class="btn-dark" type="button" onclick="openTaskModal()">+ Add Task</button>
+        </div>
+        <div id="workloadGrid" class="workload-grid"></div>
+      </section>
+
+      <!-- Calendar Page -->
+      <section class="page" id="calendar">
+        <div class="overview-head">
+          <div class="overview-title-row">
+            <h1>Calendar</h1>
+            <span class="date-badge" id="calMonthLabel">December 2026</span>
+          </div>
+          <div class="head-actions">
+            <button class="btn-outline" type="button" onclick="shiftMonth(-1)">← Prev</button>
+            <button class="btn-outline" type="button" onclick="shiftMonth(0)">Today</button>
+            <button class="btn-outline" type="button" onclick="shiftMonth(1)">Next →</button>
+            <button class="btn-dark" type="button" onclick="openTaskModal()">+ Add Task</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </section>
+
+      <!-- Reports Page -->
+      <section class="page" id="reports">
+        <div class="overview-head">
+          <div class="overview-title-row"><h1>Reports &amp; Analytics</h1></div>
+          <div class="head-actions">
+            <button class="btn-outline" type="button" onclick="exportTasksJson()">Export JSON</button>
+            <button class="btn-dark" type="button" onclick="window.print()">Print Report</button>
+          </div>
+        </div>
+        <div class="rep-grid">
+          <div class="card">
+            <h2 class="card-title">Overall Completion</h2>
+            <div id="repOverall"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Tasks by Priority</h2>
+            <div id="repPriority"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Course Breakdown</h2>
+          <div id="repCourseTable"></div>
+        </div>
+      </section>
+
+      <!-- Settings Page -->
+      <section class="page" id="settings">
+        <div class="overview-head">
+          <div class="overview-title-row"><h1>Settings</h1></div>
+        </div>
+        <div class="rep-grid">
+          <div class="card">
+            <h2 class="card-title">Student Profile</h2>
+            <form onsubmit="saveProfileSettings(event)">
+              <div class="field"><label>FULL NAME</label><input id="setFullName" type="text" required></div>
+              <div class="field"><label>INDEX NUMBER</label><input id="setIndexNo" type="text"></div>
+              <div class="field"><label>LEVEL / PROGRAMME</label><input id="setLevel" type="text"></div>
+              <button class="btn-dark" type="submit" style="margin-top:8px">Save Profile</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Alert &amp; App Preferences</h2>
+            <div class="field">
+              <label>DUE-SOON ALERT WINDOW</label>
+              <select id="setDueWindow" onchange="saveAppPrefs()">
+                <option value="1">24 hours (1 day)</option>
+                <option value="2" selected>48 hours (2 days)</option>
+                <option value="3">72 hours (3 days)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>DATA BACKUP</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn-outline" type="button" onclick="exportTasksJson()">Download JSON Backup</button>
+                <button class="btn-outline" type="button" onclick="resetFilters();toast('Filters & sort reset')">Reset View Defaults</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Add / Edit Task Modal (Stories #2 & #4) -->
+<div class="modal-backdrop" id="taskModal">
+  <div class="modal">
+    <h2 id="taskModalTitle">Add Academic Task</h2>
+    <input type="hidden" id="editTaskId">
+    <div class="field">
+      <label>TASK TITLE *</label>
+      <input id="taskTitleInput" placeholder="e.g. BIT 329 Flow Analysis Report" maxlength="120">
+    </div>
+    <div class="field">
+      <label>COURSE CODE</label>
+      <input id="taskCourseInput" placeholder="e.g. BIT 329" maxlength="24">
+    </div>
+    <div class="field">
+      <label>DUE DATE</label>
+      <input id="taskDueInput" type="date">
+    </div>
+    <div class="field">
+      <label>PRIORITY</label>
+      <select id="taskPriorityInput">
+        <option value="High">High</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+    <div id="taskFormErr" class="form-err"></div>
+    <div class="modal-actions">
+      <button class="btn-outline" type="button" onclick="closeModal('taskModal')">Cancel</button>
+      <button class="btn-dark" type="button" id="saveTaskBtn" onclick="saveTask()">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="scripts/supabase-config.js"></script>
+<script>
+const date=new Date();
+document.getElementById('todayDate').textContent='📅 '+date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+
+const sbCfg=window.CLASSMATE_SUPABASE_CONFIG||{};
+const sbClient=(window.supabase&&sbCfg.url&&sbCfg.anonKey)?window.supabase.createClient(sbCfg.url,sbCfg.anonKey):null;
+let currentAuthUser=null,pendingConfirmEmail='';
+
+const USERS_KEY='classmate_users_v1',SESSION_KEY='classmate_session_v1',LOCAL_TASKS_KEY='studyflow_tasks_v1',PREFS_KEY='studyflow_prefs_v1';
+let tasks=[],calCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1),dueSoonDays=2;
+try{const pf=JSON.parse(localStorage.getItem(PREFS_KEY));if(pf&&pf.dueSoonDays){dueSoonDays=Number(pf.dueSoonDays)||2;document.getElementById('setDueWindow').value=String(dueSoonDays)}}catch{}
+
+function getStarterTasks(){
+  const fmt=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10)};
+  return [
+    {id:'demo-1',title:'BIT 329 Kanban Board & WIP Limits Setup',course:'BIT 329',due_date:fmt(1),priority:'High',completed:false},
+    {id:'demo-2',title:'BITD 335 Normalization Assignment 2',course:'BITD 335',due_date:fmt(-1),priority:'High',completed:false},
+    {id:'demo-3',title:'Review Agile Planning Poker Estimates',course:'BIT 329',due_date:fmt(3),priority:'Medium',completed:true}
+  ];
+}
+function loadLocalTasks(){
+  try{
+    const raw=localStorage.getItem(LOCAL_TASKS_KEY);
+    if(!raw){const s=getStarterTasks();localStorage.setItem(LOCAL_TASKS_KEY,JSON.stringify(s));return s}
+    const p=JSON.parse(raw);
+    return Array.isArray(p)?p:[];
+  }catch{return []}
+}
+function saveLocalTasks(){localStorage.setItem(LOCAL_TASKS_KEY,JSON.stringify(tasks))}
+
+function getUsers(){try{const u=JSON.parse(localStorage.getItem(USERS_KEY));if(Array.isArray(u)&&u.length)return u}catch{}const seed=[{name:'David Mensah',indexNo:'BC/ITS/24/267',level:'Level 300 · University',email:'david@university.edu',password:'1234'}];localStorage.setItem(USERS_KEY,JSON.stringify(seed));return seed}
+function escHtml(s){const d=document.createElement('div');d.textContent=s??'';return d.innerHTML}
+function togglePw(id){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password'}
+function setAuthError(msg){const el=document.getElementById('authError');el.textContent=msg||'';el.classList.toggle('show',Boolean(msg))}
+function setAuthNotice(email){
+  pendingConfirmEmail=email||'';
+  const el=document.getElementById('authNotice');
+  if(!email){el.innerHTML='';el.classList.remove('show');return}
+  el.innerHTML=`<strong>Confirm your email address</strong>We sent a confirmation link to <b>${escHtml(email)}</b>. Please check your inbox (and spam folder) and click the link before signing in.<br><button type="button" class="resend-link" onclick="resendConfirmation()">Resend confirmation email</button>`;
+  el.classList.add('show');
+}
+async function resendConfirmation(){
+  if(!sbClient||!pendingConfirmEmail)return;
+  const {error}=await sbClient.auth.resend({type:'signup',email:pendingConfirmEmail});
+  if(error){setAuthError(error.message);return}
+  toast(`Confirmation email resent to ${pendingConfirmEmail}`);
+}
+function switchAuthTab(tab){
+  setAuthError('');if(tab==='register')setAuthNotice('');
+  const isLogin=tab==='login';
+  document.getElementById('authHeading').textContent=isLogin?'Welcome Back':'Create Account';
+  document.getElementById('authSubheading').textContent=isLogin?'Sign in to access your academic dashboard and continue where you left off.':'Register your student profile to sync your academic tasks.';
+  document.getElementById('tabLogin').classList.toggle('active',isLogin);
+  document.getElementById('tabRegister').classList.toggle('active',!isLogin);
+  document.getElementById('loginForm').style.display=isLogin?'block':'none';
+  document.getElementById('registerForm').style.display=isLogin?'none':'block';
+}
+function applyUserToUI(user){
+  const initials=user.name.trim().split(/\s+/).map(p=>p[0]).slice(0,2).join('').toUpperCase()||'ST';
+  document.getElementById('profileName').textContent=user.name||'Student';
+  document.getElementById('schoolTag').textContent=user.level||'Level 300 · University';
+  document.getElementById('userAvatar').textContent=initials;
+  document.getElementById('setFullName').value=user.name||'';
+  document.getElementById('setIndexNo').value=user.indexNo||'';
+  document.getElementById('setLevel').value=user.level||'Level 300 · University';
+  document.getElementById('authScreen').classList.remove('show');
+  document.getElementById('appWrap').classList.remove('hidden');
+}
+
+/* Story #6: Overdue & Due-Soon Alerts */
+function getDueStatus(task){
+  if(task.completed||!task.due_date)return 'none';
+  const today=new Date();today.setHours(0,0,0,0);
+  const due=new Date(task.due_date+'T00:00:00');
+  const diffDays=Math.floor((due-today)/86400000);
+  if(diffDays<0)return 'overdue';
+  if(diffDays<=dueSoonDays)return 'due-soon';
+  return 'none';
+}
+
+function shiftMonth(delta){
+  if(delta===0)calCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  else calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+delta,1);
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const y=calCursor.getFullYear(),m=calCursor.getMonth();
+  document.getElementById('calMonthLabel').textContent=calCursor.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  const firstDow=new Date(y,m,1).getDay();
+  const startOffset=(firstDow+6)%7; // Monday first
+  const startDate=new Date(y,m,1-startOffset);
+  const todayStr=new Date().toISOString().slice(0,10);
+  const dows=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let html=dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<35;i++){
+    const cellDate=new Date(startDate.getFullYear(),startDate.getMonth(),startDate.getDate()+i);
+    const iso=cellDate.toISOString().slice(0,10);
+    const dayTasks=tasks.filter(t=>t.due_date===iso);
+    const cls=['cal-cell',cellDate.getMonth()!==m?'other-month':'',iso===todayStr?'is-today':''].filter(Boolean).join(' ');
+    const chips=dayTasks.map(t=>{
+      const st=getDueStatus(t);
+      const chipCls=['cal-chip',t.completed?'done':'',st==='overdue'?'overdue':'',st==='due-soon'?'due-soon':''].filter(Boolean).join(' ');
+      return `<button type="button" class="${chipCls}" onclick="openTaskModal('${escHtml(String(t.id))}')" title="${escHtml(t.title)}">${escHtml(t.title)}</button>`;
+    }).join('');
+    html+=`<div class="${cls}"><div class="cal-num">${cellDate.getDate()}</div>${chips}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+function renderReports(){
+  const total=tasks.length,done=tasks.filter(t=>t.completed).length,pending=total-done,overdue=tasks.filter(t=>getDueStatus(t)==='overdue').length;
+  const pct=total?Math.round((done/total)*100):0;
+  document.getElementById('repOverall').innerHTML=`
+    <div class="rep-row"><div class="rep-row-top"><span>Completion Rate</span><span>${done}/${total} (${pct}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
+    <div class="rep-row"><div class="rep-row-top"><span>Pending Tasks</span><span>${pending}</span></div><div class="bar-track"><div class="bar-fill med" style="width:${total?Math.round((pending/total)*100):0}%"></div></div></div>
+    <div class="rep-row"><div class="rep-row-top"><span>Overdue Tasks</span><span>${overdue}</span></div><div class="bar-track"><div class="bar-fill high" style="width:${total?Math.round((overdue/total)*100):0}%"></div></div></div>`;
+
+  const hi=tasks.filter(t=>t.priority==='High').length,med=tasks.filter(t=>t.priority==='Medium').length,lo=tasks.filter(t=>t.priority==='Low').length;
+  document.getElementById('repPriority').innerHTML=`
+    <div class="rep-row"><div class="rep-row-top"><span>High Priority</span><span>${hi}</span></div><div class="bar-track"><div class="bar-fill high" style="width:${total?Math.round((hi/total)*100):0}%"></div></div></div>
+    <div class="rep-row"><div class="rep-row-top"><span>Medium Priority</span><span>${med}</span></div><div class="bar-track"><div class="bar-fill med" style="width:${total?Math.round((med/total)*100):0}%"></div></div></div>
+    <div class="rep-row"><div class="rep-row-top"><span>Low Priority</span><span>${lo}</span></div><div class="bar-track"><div class="bar-fill low" style="width:${total?Math.round((lo/total)*100):0}%"></div></div></div>`;
+
+  const groups=new Map();
+  tasks.forEach(t=>{
+    const key=(t.course||'').trim().toUpperCase()||'UNASSIGNED';
+    if(!groups.has(key))groups.set(key,{course:key,total:0,pending:0,completed:0,overdue:0});
+    const g=groups.get(key);g.total++;if(t.completed)g.completed++;else g.pending++;if(getDueStatus(t)==='overdue')g.overdue++;
+  });
+  if(!groups.size){document.getElementById('repCourseTable').innerHTML='<div class="empty-note">No tasks yet to report on.</div>';return}
+  document.getElementById('repCourseTable').innerHTML=`<table class="rep-table"><thead><tr><th>Course</th><th>Total</th><th>Pending</th><th>Completed</th><th>Overdue</th><th>Rate</th></tr></thead><tbody>${[...groups.values()].sort((a,b)=>a.course.localeCompare(b.course)).map(g=>`<tr><td>${escHtml(g.course)}</td><td>${g.total}</td><td>${g.pending}</td><td>${g.completed}</td><td>${g.overdue}</td><td>${Math.round((g.completed/g.total)*100)}%</td></tr>`).join('')}</tbody></table>`;
+}
+
+function saveAppPrefs(){
+  dueSoonDays=Number(document.getElementById('setDueWindow').value)||2;
+  localStorage.setItem(PREFS_KEY,JSON.stringify({dueSoonDays}));
+  render();
+  toast('Preferences saved');
+}
+
+async function saveProfileSettings(e){
+  e.preventDefault();
+  const fullName=document.getElementById('setFullName').value.trim()||'Student';
+  const indexNo=document.getElementById('setIndexNo').value.trim();
+  const level=document.getElementById('setLevel').value.trim()||'Level 300 · University';
+  if(sbClient&&currentAuthUser){
+    const {error}=await sbClient.from('profiles').update({full_name:fullName,index_no:indexNo,level}).eq('id',currentAuthUser.id);
+    if(error){toast(error.message);return}
+    applyUserToUI({name:fullName,indexNo,level});
+    toast('Profile updated in Supabase');
+    return;
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem(SESSION_KEY))||{};
+    const updated={...saved,name:fullName,indexNo,level};
+    localStorage.setItem(SESSION_KEY,JSON.stringify(updated));
+    applyUserToUI(updated);
+    toast('Profile updated');
+  }catch{}
+}
+
+/* Story #8: Smart Multi-Criteria Sorting */
+const prioRank={High:3,Medium:2,Low:1};
+function sortTasks(list){
+  const mode=document.getElementById('sortBy').value;
+  return [...list].sort((a,b)=>{
+    if(mode==='priority'){
+      const p=(prioRank[b.priority]||2)-(prioRank[a.priority]||2);
+      if(p!==0)return p;
+    }
+    if(mode==='course'){
+      const c=(a.course||'ZZZ').toUpperCase().localeCompare((b.course||'ZZZ').toUpperCase());
+      if(c!==0)return c;
+    }
+    const da=a.due_date?new Date(a.due_date+'T00:00:00').getTime():Number.MAX_SAFE_INTEGER;
+    const db=b.due_date?new Date(b.due_date+'T00:00:00').getTime():Number.MAX_SAFE_INTEGER;
+    if(da!==db)return da-db;
+    if(mode==='smart'){
+      const p=(prioRank[b.priority]||2)-(prioRank[a.priority]||2);
+      if(p!==0)return p;
+      return (a.course||'').toUpperCase().localeCompare((b.course||'').toUpperCase());
+    }
+    return 0;
+  });
+}
+
+function updateCourseFilter(){
+  const sel=document.getElementById('filterCourse');
+  const cur=sel.value;
+  const map=new Map();
+  tasks.forEach(t=>{
+    const clean=(t.course||'').trim();
+    if(clean){const key=clean.toUpperCase();if(!map.has(key))map.set(key,key)}
+  });
+  const courses=[...map.values()].sort();
+  sel.innerHTML='<option value="All">All Courses</option>'+courses.map(c=>`<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');
+  sel.value=courses.includes(cur)?cur:'All';
+  document.getElementById('miniCourses').textContent=String(courses.length);
+}
+
+function renderTaskMarkup(t){
+  const status=getDueStatus(t);
+  const pClass=t.priority==='High'?'pill-pink':(t.priority==='Low'?'pill-green':'pill-purple');
+  return `<div class="task-row ${t.completed?'done':''} ${status==='overdue'?'is-overdue':''} ${status==='due-soon'?'is-due-soon':''}">
+    <div class="task-left">
+      <input class="task-check" type="checkbox" ${t.completed?'checked':''} onchange="toggleTask('${escHtml(String(t.id))}',this.checked)">
+      <div style="min-width:0;flex:1">
+        <div class="task-title">${escHtml(t.title)}</div>
+        <div class="task-meta">
+          ${t.course?`<span class="pill pill-blue">${escHtml(t.course.toUpperCase())}</span>`:''}
+          <span class="pill ${pClass}">${escHtml(t.priority||'Medium')}</span>
+          ${t.due_date?`<span style="font-size:11px;color:var(--muted)">Due: ${escHtml(t.due_date)}</span>`:'<span style="font-size:11px;color:var(--muted)">No due date</span>'}
+          ${status==='overdue'?'<span class="pill pill-overdue">Overdue</span>':''}
+          ${status==='due-soon'?'<span class="pill pill-due-soon">Due Soon</span>':''}
+        </div>
+      </div>
+    </div>
+    <div class="task-actions">
+      <button type="button" class="btn-sm" onclick="openTaskModal('${escHtml(String(t.id))}')">Edit</button>
+      <button type="button" class="btn-sm danger" onclick="deleteTask('${escHtml(String(t.id))}')">Delete</button>
+    </div>
+  </div>`;
+}
+
+function renderWorkload(){
+  const groups=new Map();
+  tasks.forEach(t=>{
+    const key=(t.course||'').trim().toUpperCase()||'UNASSIGNED';
+    if(!groups.has(key))groups.set(key,{course:key,total:0,pending:0,completed:0,overdue:0});
+    const g=groups.get(key);
+    g.total++;
+    if(t.completed)g.completed++;else g.pending++;
+    if(getDueStatus(t)==='overdue')g.overdue++;
+  });
+  const grid=document.getElementById('workloadGrid');
+  if(!groups.size){grid.innerHTML='<div class="card empty-note" style="grid-column:1/-1">Add tasks with course codes to see your course workload summary.</div>';return}
+  grid.innerHTML=[...groups.values()].sort((a,b)=>a.course.localeCompare(b.course)).map(g=>`
+    <div class="course-card">
+      <h3><span>${escHtml(g.course)}</span><span class="pill pill-blue">${g.total} tasks</span></h3>
+      <div class="course-stats">
+        <div class="course-stat"><strong>${g.pending}</strong><span>Pending</span></div>
+        <div class="course-stat"><strong>${g.completed}</strong><span>Completed</span></div>
+        <div class="course-stat"><strong style="color:${g.overdue?'var(--pink-ink)':'var(--slate)'}">${g.overdue}</strong><span>Overdue</span></div>
+        <div class="course-stat"><strong>${g.total?Math.round((g.completed/g.total)*100):0}%</strong><span>Done</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function render(){
+  updateCourseFilter();
+  const total=tasks.length;
+  const completed=tasks.filter(t=>t.completed).length;
+  const pending=total-completed;
+  const overdue=tasks.filter(t=>getDueStatus(t)==='overdue').length;
+  const dueSoon=tasks.filter(t=>getDueStatus(t)==='due-soon').length;
+
+  document.getElementById('progressSummary').textContent=`${completed} / ${total}`;
+  document.getElementById('statCompleted').textContent=String(completed);
+  document.getElementById('statOverdue').textContent=String(overdue);
+  document.getElementById('statDueSoon').textContent=String(dueSoon);
+  document.getElementById('miniTotal').textContent=String(total);
+  document.getElementById('miniPending').textContent=String(pending);
+
+  const circ=314;
+  const filled=total?Math.round((completed/total)*circ):0;
+  document.getElementById('donutCompleted').setAttribute('stroke-dasharray',`${filled} ${circ}`);
+
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const fStatus=document.getElementById('filterStatus').value;
+  const fPrio=document.getElementById('filterPriority').value;
+  const fCourse=document.getElementById('filterCourse').value;
+
+  const filtered=sortTasks(tasks.filter(t=>{
+    if(fStatus==='Pending'&&t.completed)return false;
+    if(fStatus==='Completed'&&!t.completed)return false;
+    if(fPrio!=='All'&&t.priority!==fPrio)return false;
+    if(fCourse!=='All'&&(t.course||'').trim().toUpperCase()!==fCourse)return false;
+    if(q&&!(`${t.title} ${t.course||''}`.toLowerCase().includes(q)))return false;
+    return true;
+  }));
+
+  document.getElementById('visibleCount').textContent=`${filtered.length} shown`;
+  document.getElementById('overviewTaskList').innerHTML=filtered.length?filtered.map(renderTaskMarkup).join(''):'<div class="empty-note">No tasks match your current filters.</div>';
+  document.getElementById('fullTaskList').innerHTML=tasks.length?sortTasks(tasks).map(renderTaskMarkup).join(''):'<div class="empty-note">No tasks yet. Click "+ Add Task" to get started.</div>';
+  renderWorkload();
+  renderCalendar();
+  renderReports();
+}
+
+function resetFilters(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('filterStatus').value='All';
+  document.getElementById('filterPriority').value='All';
+  document.getElementById('filterCourse').value='All';
+  document.getElementById('sortBy').value='smart';
+  render();
+}
+
+function openTaskModal(id=''){
+  const err=document.getElementById('taskFormErr');
+  err.classList.remove('show');err.textContent='';
+  if(id){
+    const t=tasks.find(x=>String(x.id)===String(id));
+    if(!t)return;
+    document.getElementById('taskModalTitle').textContent='Edit Academic Task';
+    document.getElementById('editTaskId').value=String(t.id);
+    document.getElementById('taskTitleInput').value=t.title;
+    document.getElementById('taskCourseInput').value=t.course||'';
+    document.getElementById('taskDueInput').value=t.due_date||'';
+    document.getElementById('taskPriorityInput').value=t.priority||'Medium';
+  } else {
+    document.getElementById('taskModalTitle').textContent='Add Academic Task';
+    document.getElementById('editTaskId').value='';
+    document.getElementById('taskTitleInput').value='';
+    document.getElementById('taskCourseInput').value='';
+    document.getElementById('taskDueInput').value='';
+    document.getElementById('taskPriorityInput').value='Medium';
+  }
+  openModal('taskModal');
+}
+
+async function saveTask(){
+  const title=document.getElementById('taskTitleInput').value.trim();
+  const err=document.getElementById('taskFormErr');
+  if(!title){err.textContent='Task title is required.';err.classList.add('show');return}
+  err.classList.remove('show');
+  const editId=document.getElementById('editTaskId').value;
+  const payload={
+    title,
+    course:document.getElementById('taskCourseInput').value.trim().toUpperCase(),
+    due_date:document.getElementById('taskDueInput').value||null,
+    priority:document.getElementById('taskPriorityInput').value
+  };
+
+  if(sbClient&&currentAuthUser){
+    if(editId){
+      const {error}=await sbClient.from('tasks').update(payload).eq('id',editId);
+      if(error){toast(error.message);return}
+      toast('Task updated');
+    } else {
+      const {error}=await sbClient.from('tasks').insert({user_id:currentAuthUser.id,...payload,completed:false});
+      if(error){toast(error.message);return}
+      toast('Task added');
+    }
+    await syncFromSupabase(currentAuthUser);
+    closeModal('taskModal');
+    return;
+  }
+
+  if(editId){
+    tasks=tasks.map(t=>String(t.id)===editId?{...t,...payload}:t);
+    toast('Task updated');
+  } else {
+    tasks.unshift({id:'local-'+Date.now(),...payload,completed:false});
+    toast('Task added');
+  }
+  saveLocalTasks();
+  closeModal('taskModal');
+  render();
+}
+
+async function toggleTask(id,checked){
+  if(sbClient&&currentAuthUser){
+    const {error}=await sbClient.from('tasks').update({completed:checked}).eq('id',id);
+    if(error){toast(error.message);return}
+    await syncFromSupabase(currentAuthUser);
+    return;
+  }
+  tasks=tasks.map(t=>String(t.id)===String(id)?{...t,completed:checked}:t);
+  saveLocalTasks();
+  render();
+}
+
+async function deleteTask(id){
+  if(!confirm('Delete this task?'))return;
+  if(sbClient&&currentAuthUser){
+    const {error}=await sbClient.from('tasks').delete().eq('id',id);
+    if(error){toast(error.message);return}
+    await syncFromSupabase(currentAuthUser);
+    toast('Task deleted');
+    return;
+  }
+  tasks=tasks.filter(t=>String(t.id)!==String(id));
+  saveLocalTasks();
+  render();
+  toast('Task deleted');
+}
+
+/* Story #7: JSON Export & Validated Import */
+function exportTasksJson(){
+  const blob=new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`studyflow-tasks-${new Date().toISOString().slice(0,10)}.json`;a.click();
+  URL.revokeObjectURL(url);
+  toast('Tasks exported as JSON');
+}
+
+async function handleImportJson(e){
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    if(!Array.isArray(parsed))throw new Error('Invalid JSON: expected an array of tasks.');
+    const seen=new Set();
+    const cleaned=parsed.map((item,i)=>{
+      if(!item||typeof item.title!=='string'||!item.title.trim())throw new Error(`Item ${i+1} is missing a valid title.`);
+      let id=typeof item.id==='string'&&item.id.trim()?item.id.trim():`imp-${Date.now()}-${i}`;
+      if(seen.has(id))id=`${id}-${i}`;seen.add(id);
+      const prio=['High','Medium','Low'].includes(item.priority)?item.priority:'Medium';
+      return {id,title:item.title.trim(),course:typeof item.course==='string'?item.course.trim().toUpperCase():'',due_date:typeof item.due_date==='string'&&item.due_date?item.due_date:null,priority:prio,completed:Boolean(item.completed)};
+    });
+    if(sbClient&&currentAuthUser){
+      const rows=cleaned.map(t=>({user_id:currentAuthUser.id,title:t.title,course:t.course,due_date:t.due_date,priority:t.priority,completed:t.completed}));
+      if(rows.length){
+        const {error}=await sbClient.from('tasks').insert(rows);
+        if(error)throw new Error(error.message);
+      }
+      await syncFromSupabase(currentAuthUser);
+    } else {
+      tasks=cleaned;saveLocalTasks();render();
+    }
+    toast(`Imported ${cleaned.length} tasks`);
+  }catch(err){
+    alert(err.message||'Invalid JSON file.');
+  }finally{e.target.value=''}
+}
+
+async function syncFromSupabase(authUser){
+  if(!sbClient||!authUser)return;
+  currentAuthUser=authUser;
+  const meta=authUser.user_metadata||{};
+  const {data:profile}=await sbClient.from('profiles').select('*').eq('id',authUser.id).maybeSingle();
+  applyUserToUI({name:profile?.full_name||meta.full_name||authUser.email||'Student',indexNo:profile?.index_no||meta.index_no||'',level:profile?.level||meta.level||'Level 300 · University'});
+  const {data,error}=await sbClient.from('tasks').select('*').order('created_at',{ascending:false});
+  if(!error&&data){tasks=data;render()}
+}
+
+async function handleLogin(e){
+  e.preventDefault();
+  const id=document.getElementById('loginId').value.trim();
+  const pw=document.getElementById('loginPassword').value;
+  if(sbClient){
+    const {data,error}=await sbClient.auth.signInWithPassword({email:id,password:pw});
+    if(error){setAuthError(error.message);return}
+    setAuthError('');setAuthNotice('');
+    await syncFromSupabase(data.user);
+    toast('Signed in with Supabase!');
+    return;
+  }
+  const low=id.toLowerCase();
+  const user=getUsers().find(u=>(u.email.toLowerCase()===low||u.indexNo.toLowerCase()===low)&&u.password===pw);
+  if(!user){setAuthError('Invalid email/index number or password. Try Demo Student or Create Account.');return}
+  setAuthError('');
+  localStorage.setItem(SESSION_KEY,JSON.stringify(user));
+  applyUserToUI(user);
+  tasks=loadLocalTasks();render();
+  toast(`Welcome back, ${user.name}!`);
+}
+
+async function handleRegister(e){
+  e.preventDefault();
+  const name=document.getElementById('regName').value.trim();
+  const indexNo=document.getElementById('regIndex').value.trim();
+  const level=document.getElementById('regLevel').value.trim()||'Level 300 · University';
+  const email=document.getElementById('regEmail').value.trim();
+  const password=document.getElementById('regPassword').value;
+  if(sbClient){
+    const {data,error}=await sbClient.auth.signUp({email,password,options:{data:{full_name:name,index_no:indexNo,level}}});
+    if(error){setAuthError(error.message);return}
+    setAuthError('');
+    if(data.user&&data.session){await syncFromSupabase(data.user);toast(`Account created for ${name}!`)}
+    else{switchAuthTab('login');document.getElementById('loginId').value=email;setAuthNotice(email);document.getElementById('registerForm').reset();toast('Account created! Please confirm your email.')}
+    return;
+  }
+  const users=getUsers();
+  if(users.some(u=>u.email.toLowerCase()===email.toLowerCase()||u.indexNo.toLowerCase()===indexNo.toLowerCase())){setAuthError('An account with that email or index number already exists.');return}
+  const user={name,indexNo,level,email,password};
+  users.push(user);
+  localStorage.setItem(USERS_KEY,JSON.stringify(users));
+  localStorage.setItem(SESSION_KEY,JSON.stringify(user));
+  applyUserToUI(user);
+  tasks=loadLocalTasks();render();
+  toast(`Account created for ${name}!`);
+}
+
+function demoLogin(){const user=getUsers()[0];localStorage.setItem(SESSION_KEY,JSON.stringify(user));applyUserToUI(user);tasks=loadLocalTasks();render();toast(`Signed in as ${user.name}`)}
+async function logout(){if(sbClient&&currentAuthUser){await sbClient.auth.signOut();currentAuthUser=null}localStorage.removeItem(SESSION_KEY);document.getElementById('appWrap').classList.add('hidden');document.getElementById('authScreen').classList.add('show');document.getElementById('loginForm').reset();setAuthError('');toast('Signed out')}
+
+(async function initSession(){
+  if(sbClient){
+    const {data}=await sbClient.auth.getSession();
+    if(data?.session?.user){await syncFromSupabase(data.session.user);return}
+  }
+  try{const saved=JSON.parse(localStorage.getItem(SESSION_KEY));if(saved&&saved.name){applyUserToUI(saved);tasks=loadLocalTasks();render()}}catch{}
+})();
+</script>
+</body>
+</html>
