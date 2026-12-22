@@ -390,9 +390,12 @@ main{background:var(--panel);padding:20px 26px 26px;display:flex;flex-direction:
       <!-- Overview Page (Stories #1 - #8) -->
       <section class="page active" id="dashboard">
         <div class="overview-head">
-          <div class="overview-title-row">
-            <h1>Overview</h1>
-            <span class="date-badge" id="todayDate">📅 TUESDAY, 22 DECEMBER</span>
+          <div>
+            <div class="overview-title-row">
+              <h1 id="welcomeHeading">Welcome back 👋</h1>
+              <span class="date-badge" id="todayDate">📅 TUESDAY, 22 DECEMBER</span>
+            </div>
+            <p id="welcomeSub" style="margin:4px 0 0;font-size:13px;color:var(--muted)">Here is an overview of your academic tasks and deadlines.</p>
           </div>
           <div class="head-actions">
             <button class="btn-dark" type="button" onclick="openTaskModal()">+ Add Task</button>
@@ -701,11 +704,17 @@ function switchAuthTab(tab){
   document.getElementById('registerForm').style.display=isLogin?'none':'block';
 }
 function applyUserToUI(user){
-  const initials=user.name.trim().split(/\s+/).map(p=>p[0]).slice(0,2).join('').toUpperCase()||'ST';
-  document.getElementById('profileName').textContent=user.name||'Student';
+  const full=(user.name||'Student').trim();
+  const first=full.split(/\s+/)[0]||'Student';
+  const hr=new Date().getHours();
+  const greet=hr<12?'Good morning':(hr<17?'Good afternoon':'Good evening');
+  const initials=full.split(/\s+/).map(p=>p[0]).slice(0,2).join('').toUpperCase()||'ST';
+  document.getElementById('welcomeHeading').textContent=`${greet}, ${first} 👋`;
+  document.getElementById('welcomeSub').textContent=`Welcome back to StudyFlow, ${full} — stay on top of your coursework and deadlines.`;
+  document.getElementById('profileName').textContent=full;
   document.getElementById('schoolTag').textContent=user.level||'Level 300 · University';
   document.getElementById('userAvatar').textContent=initials;
-  document.getElementById('setFullName').value=user.name||'';
+  document.getElementById('setFullName').value=full;
   document.getElementById('setIndexNo').value=user.indexNo||'';
   document.getElementById('setLevel').value=user.level||'Level 300 · University';
   document.getElementById('authScreen').classList.remove('show');
