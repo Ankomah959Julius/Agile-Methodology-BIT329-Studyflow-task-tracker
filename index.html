@@ -27,6 +27,7 @@
   --shadow-card:0 4px 18px rgba(31,41,55,.04);
 }
 *{box-sizing:border-box}
+html{scrollbar-gutter:stable}
 body{margin:0;min-height:100vh;background:var(--outer);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 h1,h2,.brand,.auth-title{font-family:'Plus Jakarta Sans','Inter',sans-serif}
 button,input,select{font:inherit}
@@ -63,9 +64,9 @@ button{cursor:pointer}
 .auth-divider span{background:#eef2fb;padding:0 10px;position:relative}
 
 /* Wireframes / Overview Shell */
-.app-wrap{padding:22px}
+.app-wrap{padding:22px;width:100%}
 .app-wrap.hidden{display:none}
-.app{max-width:1240px;margin:0 auto;background:var(--shell);border-radius:26px;box-shadow:var(--shadow-shell);display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 44px);overflow:hidden}
+.app{width:100%;max-width:1240px;margin:0 auto;background:var(--shell);border-radius:26px;box-shadow:var(--shadow-shell);display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 44px);overflow:hidden}
 
 /* Sidebar (Backlog-aligned pages only) */
 .sidebar{background:#fff;border-right:1px solid var(--line);padding:26px 16px 20px;display:flex;flex-direction:column;min-width:0}
